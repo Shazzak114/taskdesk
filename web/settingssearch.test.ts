@@ -29,9 +29,10 @@ const SECTIONS: { id: SettingsId; label: string }[] = [
   { id: "browser", label: "Agent browser" },
   { id: "people", label: "Team" },
 ];
+
 const SERVER: SearchCtx = { server: true, mp: true, electron: true };
 const rows = settingsRows(SECTIONS, SERVER, catalogEntries(true));
-const first = (q: string) => searchSettings(q, rows)[0];
+const first = (q: string) => searchSettings(q, rows);
 
 test("a row's own words find it first", () => {
   assert.deepEqual([first("voice")?.label, first("voice")?.isSection], ["Voice", true]);
@@ -111,11 +112,13 @@ test("markParts marks labels with quotes, which fold() drops", () => {
     ["Task names in the app's ", false],
     ["language", true],
   ]);
+
   assert.deepEqual(markParts("Sites with “Sign in with Google”", "google"), [
     ["Sites with “Sign in with ", false],
     ["Google", true],
     ["”", false],
   ]);
+
   assert.deepEqual(markParts("Agent's folder for this chat", "folder"), [
     ["Agent's ", false],
     ["folder", true],
